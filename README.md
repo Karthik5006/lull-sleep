@@ -21,15 +21,15 @@ A minimal, zero-permission Android sleep app crafted in **Kotlin + Jetpack Compo
 
 ## Install
 
-Download the latest `Lull-debug.apk` from the **Releases** page on GitHub, open it on your Android phone (Android 8.0+), and allow installing from your browser/files app when prompted.
+Download the latest `Lull-1.0.0.apk` from the **Releases** page on GitHub, open it on your Android phone (Android 8.0+), and allow installing from your browser/files app when prompted.
 
 ## Build from Source
 
 ```bash
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
-APK output: `app/build/outputs/apk/debug/app-debug.apk`
+APK output: `app/build/outputs/apk/release/app-release.apk` (minified & resource-shrunk)
 
 - **Min SDK:** 26 (Android 8.0)
 - **Compile / Target SDK:** 35 (Android 15)

@@ -1,9 +1,13 @@
-name: Build Android APK
+name: Build & Release Android APK
 
 on:
   push:
     branches: [ main ]
+    tags: [ "v*" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -24,11 +28,26 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Build shrunk release APK
+        run: ./gradlew assembleRelease --no-daemon
 
-      - name: Upload APK artifact
+      - name: Rename APK asset
+        run: cp app/build/outputs/apk/release/app-release.apk Lull-1.0.0.apk
+
+      - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Lull-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Lull-1.0.0-apk
+          path: Lull-1.0.0.apk
+
+      - name: Publish APK to GitHub Release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 Lull-1.0.0.apk --clobber
+          else
+            gh release create v1.0.0 Lull-1.0.0.apk \
+              --title "Lull v1.0.0" \
+              --notes "Peaceful, circadian-friendly Android sleep sanctuary built in Kotlin + Jetpack Compose (minSdk 26 / Android 8.0+, zero user permissions). Download Lull-1.0.0.apk below to install."
+          fi
